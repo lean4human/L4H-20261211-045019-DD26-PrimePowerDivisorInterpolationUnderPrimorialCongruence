@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Exponent one is included. At exponent zero the source already lists one as a sequence member, with constant interpolation.",
+      "clause": "quantified-exponent-and-prime",
+      "conclusion": "After the exponent and prime are fixed and the premises hold, the conclusion supplies an integer polynomial for that pair.",
+      "definitions": "The strict comparison with zero restricts the natural exponent to positive integers. The prime predicate identifies ordinary positive prime numbers.",
+      "dependencies": "The declaration uses the natural numbers, strict order and natural primality from Mathlib for the source domain.",
+      "hypotheses": "Positivity is a premise on the exponent and primality is a premise on the base. The following congruence further restricts those prime bases.",
+      "nonvacuity": "Exponent one and base two satisfy the initial premises. Their primorial is the empty product, which also makes the congruence hold.",
+      "quantifiers": "The source applies for each positive exponent and for every eligible prime. The two natural-number binders give exactly that universal scope.",
+      "scope_and_credit": "This universal assertion is the penultimate sentence of the second Comments paragraph in the OEIS entry credited to T. D. Noe.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At exponent one there are no prime factors in the product, so the finite product gives one as specified in the frozen assumptions.",
+      "clause": "primorial-product",
+      "conclusion": "The resulting natural number supplies the modulus for the eligibility premise used to deduce the integer interpolation assertion.",
+      "definitions": "The natural range ending before the successor contains every natural number up through the exponent. Filtering for primality selects the exact factors of the product.",
+      "dependencies": "Mathlib supplies finite natural ranges, primality filtering and the finite product with multiplicative identity for an empty set.",
+      "hypotheses": "The product uses all primes at most the exponent, including the exponent itself whenever it is prime. Its definition is independent of the prime base.",
+      "nonvacuity": "At exponent two the filtered set contains the prime two, so the modulus is two. This gives eligible primes such as three.",
+      "quantifiers": "For each allowed exponent the prime product is determined once. The prime index ranges over the primes bounded by that exponent.",
+      "scope_and_credit": "The product bound comes directly from the definition of the primorial in the same conjecture sentence of the OEIS entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At modulus one the residues of the prime and one are both zero, so every prime qualifies even at the least allowed exponent.",
+      "clause": "sufficient-congruence",
+      "conclusion": "The implication makes interpolation and hence membership a consequence of the congruence. The source gives a sufficient condition.",
+      "definitions": "Natural modular equality compares the residues of the prime and one. Since the prime is at least two and the modulus is positive, this is equivalent to the source representation.",
+      "dependencies": "The target uses Mathlib natural modular equality. The product is positive because its factors are primes and the empty product is one.",
+      "hypotheses": "The modular premise follows the hypotheses of positive exponent and prime base, using exactly the primorial associated with that exponent.",
+      "nonvacuity": "At exponent three the modulus is six and base seven meets the residue premise. At exponent one the condition holds for every prime.",
+      "quantifiers": "Every prime base satisfying the residue premise is covered for each positive exponent. The source writes it as an integer multiple of the primorial plus one.",
+      "scope_and_credit": "The OEIS conjecture quantifies over qualifying primes. The nearby observation about finding a prime power for each exponent has existential scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero yields one and the last index yields the whole prime power. The prime exceeds one, so the entries are distinct including those endpoints.",
+      "clause": "ordered-divisor-membership",
+      "conclusion": "The Lean equation at each index gives the entry of the full increasing divisor list of that prime power, establishing sequence membership.",
+      "definitions": "Primality gives precisely the powers of the prime from the zeroth through the stated exponent as positive divisors, ordered strictly increasingly.",
+      "dependencies": "The comparison uses the description of positive divisors of a prime power and the OEIS convention of increasing order from index zero.",
+      "hypotheses": "The general source definition concerns positive integers. In the conjecture it is applied to the power of the specified prime.",
+      "nonvacuity": "Every prime power in the stated domain has one more divisor than its exponent. The indexed interval therefore always has entries.",
+      "quantifiers": "For every allowed prime power the divisor list is covered at every index from zero through the exponent, with a single polynomial for that power.",
+      "scope_and_credit": "The opening Comments paragraph gives the coefficient and evaluation convention. The worked example and Mathematica entry confirm increasing order and zero-based indexing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interval includes the endpoint at the exponent. The source and Lean allow integer polynomials of every degree.",
+      "clause": "one-integral-polynomial-at-all-nodes",
+      "conclusion": "The polynomial at the integer image of every such index must equal the prime raised to that index, with equality in the integers.",
+      "definitions": "The integer polynomial type fixes the coefficient ring. Index and prime base are cast to integers for evaluation and the powered value respectively.",
+      "dependencies": "The declaration uses Mathlib polynomial evaluation and natural-to-integer casts. The interpolation assertion appears as the conclusion.",
+      "hypotheses": "The only index restriction is the interval from zero through the exponent. Natural indices encode the lower bound.",
+      "nonvacuity": "At the least exponent the two nodes are zero and one. The bounded-index universal condition covers both of those nodes.",
+      "quantifiers": "For each fixed admissible pair some polynomial works for every allowed index. The polynomial witness is quantified before the index.",
+      "scope_and_credit": "The coefficient ring and single polynomial follow Noe’s membership definition. The frozen target encodes the positive direction of the conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "66ba82dac36ab352efbc31ad9c520358131d48dc879c7c47abc18e0564dc331a",
+  "repository": "lean4human/L4H-20261211-045019-DD26-PrimePowerDivisorInterpolationUnderPrimorialCongruence",
+  "reviewer_operation": "site-review-7a8JDLkYz4LO8mzvrpbdLYeKxj_InmkezEyBahsj_5o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The primary source is the OEIS entry credited to T. D. Noe. Its penultimate conjecture sentence, opening membership definition, worked example and program together specify the sufficient condition and the full increasing divisor interpolation. The frozen proposition preserves the positive exponent, all qualifying prime bases, the inclusive prime product, integer coefficients, one witness per admissible pair and every zero-based index through the exponent. The adjacent three-prime existence question has its own source sentence and permanent problem number.",
+  "source_digest": "d94f990f773ff29e26027bd17af54869bf48b790e0bec3893e1f11f9b27106cc",
+  "target_id": "proposition"
+}
