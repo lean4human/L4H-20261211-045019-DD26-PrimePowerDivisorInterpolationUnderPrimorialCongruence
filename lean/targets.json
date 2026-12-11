@@ -24,6 +24,30 @@
           "value": "这一猜想给出了用整系数多项式逐项插值素数幂的完整递增正约数列表的统一同余充分条件。"
         }
       },
+      "review": {
+        "boundary_cases": "Exponent one gives an empty product equal to one and covers every prime. Both endpoint inputs are included. Exponent zero would give the already listed member one and the constant polynomial one.",
+        "correspondence": {
+          "conclusion": "For each admissible pair there exists one polynomial with integer coefficients whose value at each integer input from zero through the exponent is the corresponding power of the prime.",
+          "correspondence": "Filtering the natural range ending before the successor of the exponent gives the correct product. The bounded natural indices describe the full interval of integer evaluation points after the integer cast.",
+          "definitions": "The OEIS entry defines membership by integer-coefficient polynomial evaluation on the complete ordered list of positive divisors, starting at the zero input. The prime-power case has the successive powers of its prime as that list.",
+          "hypotheses": "The exponent ranges over positive natural numbers and the base is prime. The modulus is the product of the primes at most the exponent and the prime base must be congruent to one modulo that product.",
+          "reviewer": "site-review-7a8JDLkYz4LO8mzvrpbdLYeKxj_InmkezEyBahsj_5o",
+          "scope": "The target formalizes the sufficient-condition conjecture attributed to T. D. Noe. The immediately following existence question with three distinct prime divisors is independently recorded.",
+          "source_statement": "The penultimate sentence of the second Comments paragraph conjectures membership for every prime power whose prime is one plus a multiple of the product of all primes at most the positive exponent."
+        },
+        "dependencies": "The frozen target imports Mathlib for primality, finite ranges, modular equality, integer polynomials and evaluation. The comparison uses the source membership definition and the description of the divisors of a prime power.",
+        "domains": "Exponent and prime base are natural numbers. The exponent is positive. Indices are bounded natural numbers and their images are exactly the integers in the required interval. The coefficients and values lie in the integers.",
+        "evidence": {
+          "audit_sha256": "36ee830e511a5b32edf97bc8064436b39a127d5d96513bacd0c88af4486b9bff",
+          "owner_pull_request": 1,
+          "proposal_sha256": "66ba82dac36ab352efbc31ad9c520358131d48dc879c7c47abc18e0564dc331a"
+        },
+        "nonvacuity": "The pair with exponent one and prime two satisfies every premise. Exponent three and prime seven also satisfy every premise, using modulus six.",
+        "preparer": "site-publication-69c7f561b242c0440d5a5b49869906b468b446db",
+        "reviewer": "site-review-7a8JDLkYz4LO8mzvrpbdLYeKxj_InmkezEyBahsj_5o",
+        "source_sha256": "d94f990f773ff29e26027bd17af54869bf48b790e0bec3893e1f11f9b27106cc",
+        "target_digest": "1350f6d39278db67aa4adaea267f71cb6a692c584bc06d5722ab3ce8abc7fe71"
+      },
       "source": {
         "authors": [
           "T. D. Noe"
@@ -34,7 +58,7 @@
         "revision": "69c7f561b242c0440d5a5b49869906b468b446db",
         "sha256": "d94f990f773ff29e26027bd17af54869bf48b790e0bec3893e1f11f9b27106cc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1350f6d39278db67aa4adaea267f71cb6a692c584bc06d5722ab3ce8abc7fe71"
     }
   }
