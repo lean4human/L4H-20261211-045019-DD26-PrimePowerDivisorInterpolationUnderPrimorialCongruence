@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-045019-DD26-PrimePowerDivisorInterpolationUnderPrimorialCongruence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $m$, let $m\\#=\\prod_{\\substack{q\\le m\\\\ q\\ \\mathrm{prime}}}q$. Prove that every prime $p$ with $p\\equiv 1\\pmod{m\\#}$ has $p^m$ in OEIS A167857. Equivalently, for every such pair there exists a polynomial $f\\in\\mathbb{Z}[X]$ such that\n$$\nf(j)=p^j \\qquad \\text{for every integer } j \\text{ with } 0\\le j\\le m.\n$$",
+          "title": "Integer polynomial interpolation of prime power divisors under a primorial congruence",
+          "value": "The conjecture gives a uniform sufficient congruence condition for interpolating the entire ordered divisor list of a prime power by a polynomial with integer coefficients."
+        },
+        "zh": {
+          "statement": "对每个正整数 $m$，记 $m\\#=\\prod_{\\substack{q\\le m\\\\ q\\ \\text{为素数}}}q$。证明若素数 $p$ 满足 $p\\equiv 1\\pmod{m\\#}$，则 $p^m$ 属于 OEIS 数列 A167857。等价地，对每一对这样的 $m$ 和 $p$，存在多项式 $f\\in\\mathbb{Z}[X]$，使得\n$$\nf(j)=p^j \\qquad \\text{对每个满足 } 0\\le j\\le m \\text{ 的整数 } j.\n$$",
+          "title": "素数连乘积同余条件下素数幂约数的整系数多项式插值",
+          "value": "这一猜想给出了用整系数多项式逐项插值素数幂的完整递增正约数列表的统一同余充分条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "T. D. Noe"
+        ],
+        "locator": "The penultimate sentence of the second paragraph in the Comments section of OEIS entry A167857",
+        "path": "README.md",
+        "prior_credit": "T. D. Noe proposed the prime power conjecture in the OEIS entry.",
+        "revision": "69c7f561b242c0440d5a5b49869906b468b446db",
+        "sha256": "d94f990f773ff29e26027bd17af54869bf48b790e0bec3893e1f11f9b27106cc"
+      },
+      "state": "preparing",
+      "target_digest": "1350f6d39278db67aa4adaea267f71cb6a692c584bc06d5722ab3ce8abc7fe71"
+    }
+  }
 }
