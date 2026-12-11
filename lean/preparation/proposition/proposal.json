@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $m$, let $m\\#=\\prod_{\\substack{q\\le m\\\\ q\\ \\mathrm{prime}}}q$. Prove that every prime $p$ with $p\\equiv 1\\pmod{m\\#}$ has $p^m$ in OEIS A167857.",
+      "id": "quantified-exponent-and-prime",
+      "lean_fragment": "∀ (m p : ℕ), 0 < m → Nat.Prime p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $m$, let $m\\#=\\prod_{\\substack{q\\le m\\\\ q\\ \\mathrm{prime}}}q$.",
+      "id": "primorial-product",
+      "lean_fragment": "let primorial := ((Finset.range (m + 1)).filter Nat.Prime).prod (fun q => q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that every prime $p$ with $p\\equiv 1\\pmod{m\\#}$ has $p^m$ in OEIS A167857.",
+      "id": "sufficient-congruence",
+      "lean_fragment": "let primorial := ((Finset.range (m + 1)).filter Nat.Prime).prod (fun q => q)\n    Nat.ModEq primorial p 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $n$, write its positive divisors in increasing order as $d_0<\\cdots<d_{\\tau(n)-1}$, where $\\tau(n)$ is their number. Membership in A167857 means that a single polynomial with integer coefficients takes the value $d_j$ at each integer $j$ with $0\\le j<\\tau(n)$. For $p^m$, this ordered list is $1,p,\\ldots,p^m$.",
+      "id": "ordered-divisor-membership",
+      "lean_fragment": "∃ f : Polynomial ℤ, ∀ j : ℕ, j ≤ m → f.eval (j : ℤ) = (p : ℤ) ^ j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, for every such pair there exists a polynomial $f\\in\\mathbb{Z}[X]$ such that\n$$\nf(j)=p^j \\qquad \\text{for every integer } j \\text{ with } 0\\le j\\le m.\n$$",
+      "id": "one-integral-polynomial-at-all-nodes",
+      "lean_fragment": "∃ f : Polynomial ℤ, ∀ j : ℕ, j ≤ m → f.eval (j : ℤ) = (p : ℤ) ^ j",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-69c7f561b242c0440d5a5b49869906b468b446db",
+  "reading": {
+    "en": {
+      "contribution": "For every positive exponent and every prime congruent to one modulo the product of the primes at most that exponent, the target asks for one integer polynomial whose successive values from zero give the complete increasing divisor list.",
+      "credit": "T. D. Noe is credited for the conjecture in the Online Encyclopedia of Integer Sequences entry from November 2009. It appears in the penultimate sentence of the second Comments paragraph.",
+      "motivation": "The sequence records integers whose complete increasing lists of positive divisors can be interpolated by a polynomial with integer coefficients. The conjecture gives a uniform sufficient condition for prime powers.",
+      "statement": "For each positive integer $m$, let $m\\#=\\prod_{\\substack{q\\le m\\\\ q\\ \\mathrm{prime}}}q$. Prove that every prime $p$ with $p\\equiv 1\\pmod{m\\#}$ has $p^m$ in OEIS A167857. Equivalently, for every such pair there exists a polynomial $f\\in\\mathbb{Z}[X]$ such that\n$$\nf(j)=p^j \\qquad \\text{for every integer } j \\text{ with } 0\\le j\\le m.\n$$",
+      "title": "Integer polynomial interpolation of prime power divisors under a primorial congruence"
+    },
+    "zh": {
+      "contribution": "对任意正指数和任意素数，若该素数模不超过该指数的全部素数之积与一同余，则要求存在一个整系数多项式，从零起逐项取到该素数幂的全部递增正约数。",
+      "credit": "这项猜想见 T. D. Noe 署名的整数数列在线百科全书条目，条目标注为二〇〇九年十一月。原文位于评论栏第二段倒数第二句。",
+      "motivation": "该数列收录可以用整系数多项式逐项插值全部递增正约数的正整数。这一猜想给出了素数幂入列的统一充分条件。",
+      "statement": "对每个正整数 $m$，记 $m\\#=\\prod_{\\substack{q\\le m\\\\ q\\ \\text{为素数}}}q$。证明若素数 $p$ 满足 $p\\equiv 1\\pmod{m\\#}$，则 $p^m$ 属于 OEIS 数列 A167857。等价地，对每一对这样的 $m$ 和 $p$，存在多项式 $f\\in\\mathbb{Z}[X]$，使得\n$$\nf(j)=p^j \\qquad \\text{对每个满足 } 0\\le j\\le m \\text{ 的整数 } j.\n$$",
+      "title": "素数连乘积同余条件下素数幂约数的整系数多项式插值"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-045019-DD26-PrimePowerDivisorInterpolationUnderPrimorialCongruence",
+  "review_scope": {
+    "boundary_cases": "Exponent one gives an empty product equal to one and covers every prime. Both endpoint inputs are included. Exponent zero would give the already listed member one and the constant polynomial one.",
+    "correspondence": {
+      "conclusion": "For each admissible pair there exists one polynomial with integer coefficients whose value at each integer input from zero through the exponent is the corresponding power of the prime.",
+      "correspondence": "Filtering the natural range ending before the successor of the exponent gives the correct product. The bounded natural indices describe the full interval of integer evaluation points after the integer cast.",
+      "definitions": "The OEIS entry defines membership by integer-coefficient polynomial evaluation on the complete ordered list of positive divisors, starting at the zero input. The prime-power case has the successive powers of its prime as that list.",
+      "hypotheses": "The exponent ranges over positive natural numbers and the base is prime. The modulus is the product of the primes at most the exponent and the prime base must be congruent to one modulo that product.",
+      "reviewer": "site-review-7a8JDLkYz4LO8mzvrpbdLYeKxj_InmkezEyBahsj_5o",
+      "scope": "The target formalizes the sufficient-condition conjecture attributed to T. D. Noe. The immediately following existence question with three distinct prime divisors is independently recorded.",
+      "source_statement": "The penultimate sentence of the second Comments paragraph conjectures membership for every prime power whose prime is one plus a multiple of the product of all primes at most the positive exponent."
+    },
+    "dependencies": "The frozen target imports Mathlib for primality, finite ranges, modular equality, integer polynomials and evaluation. The comparison uses the source membership definition and the description of the divisors of a prime power.",
+    "domains": "Exponent and prime base are natural numbers. The exponent is positive. Indices are bounded natural numbers and their images are exactly the integers in the required interval. The coefficients and values lie in the integers.",
+    "nonvacuity": "The pair with exponent one and prime two satisfies every premise. Exponent three and prime seven also satisfy every premise, using modulus six.",
+    "preparer": "site-publication-69c7f561b242c0440d5a5b49869906b468b446db",
+    "reviewer": "site-review-7a8JDLkYz4LO8mzvrpbdLYeKxj_InmkezEyBahsj_5o",
+    "source_sha256": "d94f990f773ff29e26027bd17af54869bf48b790e0bec3893e1f11f9b27106cc",
+    "target_digest": "1350f6d39278db67aa4adaea267f71cb6a692c584bc06d5722ab3ce8abc7fe71"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "T. D. Noe"
+    ],
+    "locator": "The penultimate sentence of the second paragraph in the Comments section of OEIS entry A167857",
+    "path": "README.md",
+    "prior_credit": "T. D. Noe proposed the prime power conjecture in the OEIS entry.",
+    "revision": "69c7f561b242c0440d5a5b49869906b468b446db",
+    "sha256": "d94f990f773ff29e26027bd17af54869bf48b790e0bec3893e1f11f9b27106cc"
+  },
+  "source_digest": "d94f990f773ff29e26027bd17af54869bf48b790e0bec3893e1f11f9b27106cc",
+  "sources": {
+    "README.md": {
+      "sha256": "d94f990f773ff29e26027bd17af54869bf48b790e0bec3893e1f11f9b27106cc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (m p : ℕ), 0 < m → Nat.Prime p →\n    let primorial := ((Finset.range (m + 1)).filter Nat.Prime).prod (fun q => q)\n    Nat.ModEq primorial p 1 →\n      ∃ f : Polynomial ℤ, ∀ j : ℕ, j ≤ m → f.eval (j : ℤ) = (p : ℤ) ^ j\n",
+    "state": "preparing",
+    "target_digest": "1350f6d39278db67aa4adaea267f71cb6a692c584bc06d5722ab3ce8abc7fe71"
+  },
+  "target_id": "proposition"
+}
